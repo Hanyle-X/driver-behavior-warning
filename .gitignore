@@ -1,0 +1,44 @@
+# Local documents & personal thesis files (never publish to public repo)
+*.docx
+~$*.docx
+*.doc
+*.pdf
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Datasets & large artifacts (store on Google Drive / local disk)
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Model checkpoints & experiment outputs
+checkpoints/
+outputs/
+runs/
+weights/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Logs & temporary files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.ipynb_checkpoints/

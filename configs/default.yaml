@@ -1,0 +1,32 @@
+# 《基于深度学习的驾驶员异常行为分析与预警》默认配置
+dataset:
+  root_dir: "data/state_farm"
+  csv_path: "data/state_farm/driver_imgs_list.csv"
+  train_img_dir: "data/state_farm/imgs/train"
+  splits_dir: "data/splits"
+  img_size: 224
+  val_driver_ratio: 0.2
+  num_workers: 4
+
+train:
+  model_name: "mobilenet_v3_large_cbam"   # 可选: resnet18, mobilenet_v3_small, mobilenet_v3_large, mobilenet_v3_large_ca, mobilenet_v3_large_sa, mobilenet_v3_large_cbam
+  pretrained: true
+  epochs: 25
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  dropout: 0.3
+  warmup_epochs: 2
+  amp: true
+  seed: 42
+  output_dir: "outputs"
+
+warning:
+  window_size: 15            # 滑动窗口长度 N（帧）
+  min_frames: 8              # 触发判定所需最少累计帧数
+  frame_conf_thresh: 0.50    # 单帧计入异常投票的最低置信度阈值
+  prob_thresh: 0.58          # 窗口平滑后累计异常概率阈值 (1 - P(c0))
+  trigger_ratio: 0.65        # 窗口内异常帧占比触发阈值
+  clear_ratio: 0.30          # 迟滞解除异常帧占比阈值（防闪烁）
+  ema_alpha: 0.15            # 窗口概率加权平滑系数
